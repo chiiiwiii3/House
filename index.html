@@ -44,19 +44,19 @@ for(let [x,z] of [[-3.5,-3.5],[3.5,-3.5],[-3.5,3.5],[3.5,3.5]]){box(.2,.04,.2,br
 const slab=new THREE.Mesh(new THREE.PlaneGeometry(5.8,3.3),marble);slab.position.set(-1.1,2.25,-4.86);scene.add(slab);box(6,.4,.4,darkmarble,-1,.35,-4.65);box(6,.05,.42,brass,-1,.57,-4.64,false);
 // Interactive abstract painting
 box(1.78,2.35,.12,black,-1.55,2.05,-4.68);const arttex=tex(g=>{g.fillStyle='#d9d2c5';g.fillRect(0,0,512,512);g.fillStyle='#aaa69d';g.beginPath();g.moveTo(20,60);g.lineTo(310,0);g.lineTo(490,230);g.lineTo(240,360);g.fill();g.fillStyle='#27272a';g.fillRect(210,230,160,280);g.fillStyle='#b9a98f';g.beginPath();g.ellipse(100,430,130,90,-.5,0,7);g.fill()});const art=box(1.55,2.12,.035,new THREE.MeshStandardMaterial({map:arttex}),-1.55,2.05,-4.59,false);const portalHit=new THREE.Mesh(new THREE.PlaneGeometry(1.9,2.5),new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide}));portalHit.position.set(-1.55,2.05,-4.53);scene.add(portalHit);point(0xffe5b8,1.4,3,-1.5,2.6,-4);
-box(2.25,3.5,.48,walnut,3.55,2.15,-4.72);for(let y of [.85,1.65,2.45,3.25]){box(2.15,.07,.5,brass,3.55,y,-4.42,false);point(0xffc978,1,2,3.55,y-.1,-4.1)}for(let i=0;i<5;i++)box(.13,.35,.2,mat(0x645448),2.8+i*.18,2.05,-4.3,false);
+// Detailed bookshelf model is loaded below in place of the original block shelf.
 const vase=new THREE.Mesh(new THREE.CylinderGeometry(.3,.24,.8,24),mat(0x665d53));vase.position.set(-4,.4,-4.05);scene.add(vase);box(.05,1.7,.05,walnut,-4,1.55,-4.05);for(let i=0;i<17;i++){let a=i*2.4,leaf=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),mat(0x52664b));leaf.scale.set(.6,1.7,.35);leaf.position.set(-4+Math.cos(a)*(.35+i%3*.12),2.4+i%4*.2,-4.05+Math.sin(a)*(.35+i%3*.12));scene.add(leaf)}
 // Console, lamp and wall art on east side
 box(2.1,.16,.55,darkmarble,3.55,.95,1);box(2.1,.06,.58,brass,3.55,1.05,1);for(let x of [2.65,4.45])box(.07,.9,.07,brass,x,.5,1);
 box(1.1,1.25,.07,black,3.55,2.55,4.84);box(.94,1.09,.025,mat(0xbcb6aa),3.55,2.55,4.79,false);
-const lamp=new THREE.Mesh(new THREE.CylinderGeometry(.18,.3,.32,24),mat(0xe8d9b9,.5,0,0xffc879));lamp.position.set(4.2,1.65,1);scene.add(lamp);point(0xffd08c,2.2,4,4.2,1.8,1);
+point(0xffd08c,2.2,4,4.2,1.8,1);
 // West archway and sconces
 box(2.15,3,.08,darkmarble,-4.88,1.55,-.1,false);box(1.85,2.75,.1,mat(0x665b4f),-4.78,1.5,-.1,false);for(let z of [-2.2,2.1]){box(.12,.65,.12,brass,-4.45,2.45,z);point(0xffd09a,1.5,3,-4.0,2.5,z)}
 // Rug and sofas, local seat layout
 box(7.2,.055,6.1,rugmat,0,.025,0,false);
 // Real furniture assets: full textured GLB meshes, not procedural block stand-ins.
 const gltfLoader=new GLTFLoader();
-let furniturePending=4;
+let furniturePending=7;
 function furnitureReady(){furniturePending--;if(furniturePending<=0)document.getElementById('loading').classList.add('hide')}
 function addGLB(url,targetWidth,x,z,rotationY,tint=null){
   gltfLoader.load(url,(gltf)=>{
@@ -78,12 +78,19 @@ function addGLB(url,targetWidth,x,z,rotationY,tint=null){
 }
 const sectionalURL='https://cdn.mint.gg/owned-artifacts/41de5d61b729a906e0abb32e3a92ac4c905c2a9223d57c5a13f1b0a3003d952c';
 const coffeeTableURL='https://cdn.mint.gg/owned-artifacts/8e0073afd32f57d369bcbc33a4be4b5bd698ca93ccbf78042f9c63020f3cc572';
+const armchairURL='https://cdn.mint.gg/owned-artifacts/841847e7c55c9317e794197687afa86c17f40d6aa40d994d3bbbc3dee6dede07';
+const floorLampURL='https://cdn.mint.gg/owned-artifacts/65c8bb0a8386fbb3398fba39a65fb52b7163667610d7074b5ca606fb1df8128e';
+const bookshelfURL='https://cdn.mint.gg/owned-artifacts/8d285cf96d400bee2737c8490dedbddf211b8f0cbfecb3de5d46c981662bd248';
 // Three matching blue-grey upholstered L-sectionals form the conversation layout.
 addGLB(sectionalURL,2.65,0,-2.2,Math.PI,0x293b62);
 addGLB(sectionalURL,2.45,-3.0,0,-Math.PI/2,0x293b62);
 addGLB(sectionalURL,2.45,3.0,0,Math.PI/2,0x293b62);
 // Detailed glass-and-metal coffee table with embedded PBR textures.
 addGLB(coffeeTableURL,2.05,0,0,0);
+// Three additional CC0 pieces: an accent chair, full-height floor lamp and open bookshelf.
+addGLB(armchairURL,.92,0,3.55,Math.PI);
+addGLB(floorLampURL,.576,4.2,1,0);
+addGLB(bookshelfURL,1.37,3.55,-4.42,0);
 const pouf=new THREE.Mesh(new THREE.CylinderGeometry(.62,.68,.58,32),mat(0x353438,.9));pouf.position.set(3.65,.3,3.1);scene.add(pouf);
 // Walk collision and touch controls
 const obstacles=[{x:0,z:-2.25,rx:2,rz:.9},{x:-3.05,z:0,rx:.85,rz:1.55},{x:3.05,z:0,rx:.85,rz:1.55},{x:0,z:0,rx:1.45,rz:1.05},{x:3.65,z:3.1,rx:.72,rz:.72},{x:3.55,z:1,rx:1.2,rz:.48}];
