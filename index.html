@@ -11,6 +11,7 @@
 <div id="modal" role="dialog" aria-modal="true"><section class="card"><div class="eyebrow">Featured destination</div><h1>Maison Noire — The Collection</h1><p>Discover the private collection and explore more from Maison Noire.</p><div class="actions"><button id="visit">Visit Website ↗</button><button id="close">Close</button></div></section></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x737782);scene.fog=new THREE.Fog(0x737782,18,35);
 const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,60);camera.position.set(0,1.6,3.8);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.appendChild(renderer.domElement);
@@ -53,22 +54,36 @@ const lamp=new THREE.Mesh(new THREE.CylinderGeometry(.18,.3,.32,24),mat(0xe8d9b9
 box(2.15,3,.08,darkmarble,-4.88,1.55,-.1,false);box(1.85,2.75,.1,mat(0x665b4f),-4.78,1.5,-.1,false);for(let z of [-2.2,2.1]){box(.12,.65,.12,brass,-4.45,2.45,z);point(0xffd09a,1.5,3,-4.0,2.5,z)}
 // Rug and sofas, local seat layout
 box(7.2,.055,6.1,rugmat,0,.025,0,false);
-function sofa(x,z,len,side=false,n=3){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=side?(x<0?Math.PI/2:-Math.PI/2):Math.PI;scene.add(g);
-addSoft(g,len,.62,1.12,.22,velvetDark,0,.48,0);
-addSoft(g,len-.12,.34,.27,.12,velvet,0,.91,-.43);
-addSoft(g,len-.12,.18,.78,.13,velvet,0,.86,.12);
-for(let i=0;i<n;i++){const px=-len/2+(i+.5)*len/n;
-addSoft(g,len/n-.075,.19,.73,.09,velvet,px,.99,.12);
-addSoft(g,.48,.48,.22,.12,velvetDark,px,.92,-.27);
-const seam=new THREE.Mesh(new THREE.BoxGeometry(.012,.012,.62),mat(0x52698f,.95));seam.position.set(px,.995,.12);g.add(seam)}
-for(let sideSign of [-1,1]){addSoft(g,.34,.8,1.08,.16,velvetDark,sideSign*(len/2-.12),.62,.02);addSoft(g,.28,.55,.82,.12,velvet,sideSign*(len/2-.12),1.18,.02)}
-// Subtle brass feet beneath the upholstered frame
-for(let px of [-len/2+.22,len/2-.22])for(let pz of [-.39,.39]){const foot=new THREE.Mesh(new THREE.CylinderGeometry(.035,.045,.18,12),brass);foot.position.set(px,.09,pz);g.add(foot)}
-}sofa(0,-2.25,3.55,false,3);sofa(-3.05,0,2.65,true,2);sofa(3.05,0,2.65,true,2);
-// Coffee table: fluted wood base, dark marble top, ceramic flowers and books
-const base=new THREE.Mesh(new THREE.CylinderGeometry(.9,1,.42,64),walnut);base.scale.set(1.28,1,1);base.position.set(0,.35,0);base.castShadow=true;scene.add(base);for(let i=0;i<42;i++){let a=i*Math.PI*2/42;const f=box(.028,.34,.028,walnut,Math.cos(a)*1.12,.36,Math.sin(a)*.76,false);f.rotation.y=-a}const tableTop=softBox(2.55,.2,1.9,.16,darkmarble);tableTop.position.set(0,.69,0);scene.add(tableTop);
-const pot=new THREE.Mesh(new THREE.CylinderGeometry(.12,.24,.42,24),mat(0xf0ede5,.2));pot.position.set(-.45,1,-.08);scene.add(pot);for(let i=0;i<12;i++){let a=i*2.4;const stem=new THREE.Mesh(new THREE.CylinderGeometry(.01,.015,.48,6),mat(0x56634c));stem.position.set(-.45+Math.cos(a)*.14,1.43,-.08+Math.sin(a)*.12);stem.rotation.z=Math.cos(a)*.3;scene.add(stem);const fl=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),cream);fl.position.set(stem.position.x,1.7+(i%3)*.04,stem.position.z);scene.add(fl)}
-box(.65,.07,.45,mat(0xd8d0c3),.55,.82,.2,false);box(.58,.06,.4,mat(0x625b54),.55,.9,.2,false);box(.46,.03,.3,brass,.6,.96,-.38,false);
+// Real furniture assets: full textured GLB meshes, not procedural block stand-ins.
+const gltfLoader=new GLTFLoader();
+let furniturePending=4;
+function furnitureReady(){furniturePending--;if(furniturePending<=0)document.getElementById('loading').classList.add('hide')}
+function addGLB(url,targetWidth,x,z,rotationY,tint=null){
+  gltfLoader.load(url,(gltf)=>{
+    const model=gltf.scene;
+    model.updateMatrixWorld(true);
+    const bounds=new THREE.Box3().setFromObject(model);
+    const size=new THREE.Vector3();bounds.getSize(size);
+    const center=new THREE.Vector3();bounds.getCenter(center);
+    const scale=targetWidth/size.x;
+    const pivot=new THREE.Group();
+    pivot.position.set(x,0,z);
+    pivot.rotation.y=rotationY;
+    model.scale.setScalar(scale);
+    model.position.set(-center.x*scale,-bounds.min.y*scale,-center.z*scale);
+    if(tint)model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material=o.material.clone();o.material.color.multiply(new THREE.Color(tint));}}});
+    else model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+    pivot.add(model);scene.add(pivot);furnitureReady();
+  },undefined,(err)=>{console.error('Furniture model failed to load:',url,err);furnitureReady()});
+}
+const sectionalURL='https://cdn.mint.gg/owned-artifacts/41de5d61b729a906e0abb32e3a92ac4c905c2a9223d57c5a13f1b0a3003d952c';
+const coffeeTableURL='https://cdn.mint.gg/owned-artifacts/8e0073afd32f57d369bcbc33a4be4b5bd698ca93ccbf78042f9c63020f3cc572';
+// Three matching blue-grey upholstered L-sectionals form the conversation layout.
+addGLB(sectionalURL,2.65,0,-2.2,Math.PI,0x293b62);
+addGLB(sectionalURL,2.45,-3.0,0,-Math.PI/2,0x293b62);
+addGLB(sectionalURL,2.45,3.0,0,Math.PI/2,0x293b62);
+// Detailed glass-and-metal coffee table with embedded PBR textures.
+addGLB(coffeeTableURL,2.05,0,0,0);
 const pouf=new THREE.Mesh(new THREE.CylinderGeometry(.62,.68,.58,32),mat(0x353438,.9));pouf.position.set(3.65,.3,3.1);scene.add(pouf);
 // Walk collision and touch controls
 const obstacles=[{x:0,z:-2.25,rx:2,rz:.9},{x:-3.05,z:0,rx:.85,rz:1.55},{x:3.05,z:0,rx:.85,rz:1.55},{x:0,z:0,rx:1.45,rz:1.05},{x:3.65,z:3.1,rx:.72,rz:.72},{x:3.55,z:1,rx:1.2,rz:.48}];
@@ -83,5 +98,5 @@ renderer.domElement.addEventListener('pointerdown',down);renderer.domElement.add
 const keys={};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('open');document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')};document.getElementById('visit').onclick=()=>window.open('https://example.com','_blank','noopener,noreferrer');
 const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta(),.04),dx=target.x-camera.position.x,dz=target.z-camera.position.z,d=Math.hypot(dx,dz);if(d>.02){let s=Math.min(d,2.8*dt);camera.position.x+=dx/d*s;camera.position.z+=dz/d*s}let speed=2.2*dt,fx=Math.sin(yaw),fz=-Math.cos(yaw),mx=0,mz=0;if(keys.w||keys.arrowup){mx+=fx*speed;mz+=fz*speed}if(keys.s||keys.arrowdown){mx-=fx*speed;mz-=fz*speed}if(keys.a||keys.arrowleft){mx-=Math.cos(yaw)*speed;mz-=Math.sin(yaw)*speed}if(keys.d||keys.arrowright){mx+=Math.cos(yaw)*speed;mz+=Math.sin(yaw)*speed}if(!blocked(camera.position.x+mx,camera.position.z+mz)){target.x=THREE.MathUtils.clamp(target.x+mx,-4.2,4.2);target.z=THREE.MathUtils.clamp(target.z+mz,-4.2,4.2)}camera.position.y=1.6;camera.lookAt(camera.position.clone().add(new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch))));if(marker.visible){marker.rotation.z+=dt*.7;marker.scale.multiplyScalar(1+dt*.1);if(marker.scale.x>1.4)marker.scale.setScalar(1)}renderer.render(scene,camera)}
-animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});setTimeout(()=>document.getElementById('loading').classList.add('hide'),500);
+animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});setTimeout(()=>document.getElementById('loading').classList.add('hide'),8000);
 </script></body></html>
