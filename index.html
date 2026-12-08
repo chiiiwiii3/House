@@ -69,7 +69,7 @@ function update(dt){let f=moveF+(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdo
  // front threshold only at foyer entrance; side boundaries act as room partitions
  // The foyer-to-Grand-Room opening is kept clear at the blueprint connection.
  if(nx<-6.7&&nx>-14.7&&nz>-12&&nz<7){/* kitchen/keeping side zone */}
- }else{nx=Math.max(-48,Math.min(48,nx));nz=Math.max(-48,Math.min(48,nz));}
+ }else{nx=Math.max(-48,Math.min(48,nx));nz=Math.max(-48,Math.min(48,nz));const inHouse=(x,z)=>x>-15.8&&x<15.8&&z>-9.7&&z<9.7;if(inHouse(nx,nz)){if(!inHouse(nx,pz))nx=px;else if(!inHouse(px,nz))nz=pz;else{nx=px;nz=pz}}}
  px=nx;pz=nz;setView();if(!inside&&Math.abs(px)<4.8&&pz<18&&pz>10){hint.textContent='YOU ARE AT THE FRONT ENTRANCE · TAP ENTER'}else if(!inside){hint.textContent='WALK THE GROUNDS · APPROACH THE FRONT STEPS'}if(inside){if(pz< -3&&Math.abs(px)<6.3)roomLabel.textContent='GRAND ROOM';else if(pz>2)roomLabel.textContent='TWO-STORY FOYER';else if(px< -6.5)roomLabel.textContent='KITCHEN WING';else if(px>6.5)roomLabel.textContent='MASTER SUITE WING'}}
 function animate(t){requestAnimationFrame(animate);let dt=Math.min(.04,(t-last)/1000);last=t;update(dt);renderer.render(scene,camera)}addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});setView();loading.style.display='none';animate(performance.now());
 })();</script></body></html>
