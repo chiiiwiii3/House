@@ -2,29 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#201b17">
-<title>Maison Noire — Full Mansion</title>
+<title>Trap Mansion — Cartoon Estate</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#201b17;color:#f4eee3;font-family:system-ui,sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#brand{position:fixed;top:calc(env(safe-area-inset-top) + 14px);left:16px;pointer-events:none;font-size:10px;letter-spacing:.24em;color:#e1c58f;text-shadow:0 2px 10px #000}#hint{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 15px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:10px 14px;border:1px solid #ffffff30;border-radius:30px;background:#16130fbb;backdrop-filter:blur(10px);font-size:10px;color:#eee6d8;pointer-events:none}#loading{position:fixed;inset:0;display:grid;place-items:center;background:#201b17;color:#dfc18a;letter-spacing:.2em;text-transform:uppercase;font-size:10px;z-index:5;transition:opacity .5s}#loading.hide{opacity:0;pointer-events:none}#modal{display:none;position:fixed;inset:0;z-index:8;align-items:flex-end;justify-content:center;padding:16px 14px calc(env(safe-area-inset-bottom) + 16px);background:#080705ad;backdrop-filter:blur(8px);touch-action:pan-y}#modal.open{display:flex}.card{width:min(100%,420px);padding:23px;border-radius:22px;border:1px solid #d8bd8860;background:linear-gradient(145deg,#302a23,#171410);box-shadow:0 20px 70px #000b}.eyebrow{font-size:10px;letter-spacing:.2em;color:#d8bd88;text-transform:uppercase}h1{font:400 28px Georgia,serif;margin:9px 0}p{font-size:14px;line-height:1.6;color:#c9c0b3}.actions{display:flex;gap:10px}button{border:0;border-radius:12px;padding:14px 16px;font-weight:650}#visit{flex:1;background:#e5c993;color:#211a11}#close{background:#ffffff16;color:#fff;border:1px solid #ffffff25}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17102b;color:#fff4d6;font-family:system-ui,sans-serif;touch-action:none}canvas{display:block;width:100%;height:100%;touch-action:none}#brand{position:fixed;top:calc(env(safe-area-inset-top) + 14px);left:16px;pointer-events:none;font-size:10px;letter-spacing:.24em;color:#ffdc38;text-shadow:0 2px 10px #000,0 0 14px #ff5b24}#hint{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 15px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:10px 14px;border:2px solid #ffdc38;border-radius:12px;background:#24143ddd;backdrop-filter:blur(10px);font-size:10px;color:#eee6d8;pointer-events:none}#loading{position:fixed;inset:0;display:grid;place-items:center;background:#17102b;color:#ffdc38;letter-spacing:.2em;text-transform:uppercase;font-size:10px;z-index:5;transition:opacity .5s}#loading.hide{opacity:0;pointer-events:none}#modal{display:none;position:fixed;inset:0;z-index:8;align-items:flex-end;justify-content:center;padding:16px 14px calc(env(safe-area-inset-bottom) + 16px);background:#080705ad;backdrop-filter:blur(8px);touch-action:pan-y}#modal.open{display:flex}.card{width:min(100%,420px);padding:23px;border-radius:22px;border:2px solid #ffdc38;background:linear-gradient(145deg,#45206b,#17102b);box-shadow:0 20px 70px #000b}.eyebrow{font-size:10px;letter-spacing:.2em;color:#ffdc38;text-transform:uppercase}h1{font:400 28px Georgia,serif;margin:9px 0}p{font-size:14px;line-height:1.6;color:#c9c0b3}.actions{display:flex;gap:10px}button{border:0;border-radius:12px;padding:14px 16px;font-weight:650}#visit{flex:1;background:#ffdc38;color:#21102d}#close{background:#ffffff16;color:#fff;border:1px solid #ffffff25}
 </style>
 </head>
-<body><div id="loading">Preparing Maison Noire</div><div id="brand">MAISON NOIRE · PRIVATE ESTATE</div><div id="hint">TAP FLOOR TO WALK · DRAG TO LOOK · TAP ARTWORK TO VISIT</div>
-<div id="modal" role="dialog" aria-modal="true"><section class="card"><div class="eyebrow">Featured destination</div><h1>Maison Noire — Mansion Tour</h1><p>Explore the mansion room by room.</p><div class="actions"><button id="visit">Explore</button><button id="close">Close</button></div></section></div>
+<body><div id="loading">WELCOME TO THE TRAP MANSION</div><div id="brand">TRAP MANSION · GOOD VIBES ONLY</div><div id="hint">TAP TO MOVE · DRAG TO LOOK · EXPLORE THE WHOLE CRIB</div>
+<div id="modal" role="dialog" aria-modal="true"><section class="card"><div class="eyebrow">Featured destination</div><h1>THE TRAP MANSION</h1><p>Big cartoon energy. Loud colors. Graffiti walls. Neon signs. Explore the whole crib.</p><div class="actions"><button id="visit">Explore</button><button id="close">Close</button></div></section></div>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x8a9ba8);scene.fog=new THREE.Fog(0x8a9ba8,55,105);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x4c2776);scene.fog=new THREE.Fog(0x4c2776,55,105);
 const camera=new THREE.PerspectiveCamera(68,innerWidth/innerHeight,.1,150);camera.position.set(11,1.65,12);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.appendChild(renderer.domElement);
 const mat=(c,r=.75,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const plaster=mat(0xd9d1c3,.9), trim=mat(0xf0e9dc,.65), walnut=mat(0x493326,.5), stone=mat(0xbab4aa,.85), dark=mat(0x292521,.45), brass=mat(0xb89a65,.3,.7);
-const floorMats=[mat(0x8d7762),mat(0x9a8c7c),mat(0x77685c),mat(0xb6aa99),mat(0x625449)];
-const hemi=new THREE.HemisphereLight(0xfff1dd,0x4b4947,1.8);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xffe6c8,2.1);sun.position.set(-20,35,15);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+const plaster=mat(0x8b55a5,.9), trim=mat(0xffdc38,.55), walnut=mat(0x43213f,.5), stone=mat(0x35b9a5,.85), dark=mat(0x21142b,.45), brass=mat(0xff6a28,.3,.5);
+const floorMats=[mat(0x542a70),mat(0x2d9d91),mat(0x8e3f82),mat(0xd3a43a),mat(0x34304a)];
+const hemi=new THREE.HemisphereLight(0xffd5a0,0x24103f,2.1);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffc66b,2.3);sun.position.set(-20,35,15);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
 function box(w,h,d,m,x,y,z,sh=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=sh;o.receiveShadow=true;scene.add(o);return o}
-function point(x,y,z,intensity=1.4,color=0xffd6a0){const l=new THREE.PointLight(color,intensity,18);l.position.set(x,y,z);scene.add(l)}
+function point(x,y,z,intensity=1.4,color=0xff5b24){const l=new THREE.PointLight(color,intensity,18);l.position.set(x,y,z);scene.add(l)}
 function floor(x,z,w,d,mi=0){box(w,.18,d,floorMats[mi%floorMats.length],x,-.09,z,false)}
 // Architectural room shell: coordinates are a proportional reconstruction of the supplied plan.
 function wallH(x1,x2,z,door=null,window=null){const h=3.35,t=.22;const pieces=[];if(door){pieces.push([x1,door[0]-1.05]);pieces.push([door[0]+1.05,x2])}else pieces.push([x1,x2]);for(const [a,b] of pieces)if(b>a)box(b-a,h,t,plaster,(a+b)/2,h/2,z);if(door){box(2.1,1.0,t,plaster,door[0],2.85,z);box(.08,2.35,.08,brass,door[0]-1.0,1.17,z);box(.08,2.35,.08,brass,door[0]+1.0,1.17,z)}if(window){box(window[1],1.45,t,mat(0x8da6b2,.2,.25),window[0],2.05,z);box(window[1]+.24,.12,.16,trim,window[0],2.82,z)}}
@@ -66,12 +66,12 @@ floor(4,24,24,6,2);floor(-17,-20,12,7,2);floor(2,-23,18,7,3);
 wallH(-8,16,21,[2]);wallV(-8,21,27,null,[24,4]);wallH(-8,10,27);wallV(10,21,27);wallH(-8,10,21,[0]);
 floor(13,-23,12,7,3);box(12,.12,7,mat(0xb7c9d5),13,-.02,-23,false);
 // Room labels are engraved-style floor plaques, readable from the foyer and plan overview.
-function label(text,x,z){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.fillStyle='rgba(35,29,24,.72)';g.fillRect(0,0,512,128);g.fillStyle='#f3e7d2';g.font='bold 34px Georgia';g.textAlign='center';g.fillText(text,256,78);const tex=new THREE.CanvasTexture(c);const m=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false});const p=new THREE.Mesh(new THREE.PlaneGeometry(5.5,1.35),m);p.rotation.x=-Math.PI/2;p.position.set(x,.015,z);scene.add(p)}
+function label(text,x,z){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.fillStyle='rgba(31,12,48,.82)';g.fillRect(0,0,512,128);g.fillStyle='#f3e7d2';g.font='bold 34px system-ui';g.textAlign='center';g.fillText(text,256,78);const tex=new THREE.CanvasTexture(c);const m=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false});const p=new THREE.Mesh(new THREE.PlaneGeometry(5.5,1.35),m);p.rotation.x=-Math.PI/2;p.position.set(x,.015,z);scene.add(p)}
 for(const r of rooms)label(r.name,r.x,r.z);
 // Main room furniture and architectural detail
-box(5,.18,2.4,mat(0x283c61,.9),1,0.55,-5.1);box(5,.5,2.4,mat(0x263a5d,.9),1,.85,-5.1);
-box(2.8,.3,1.5,mat(0x263a5d),-2,.4,-4);box(2.8,.3,1.5,mat(0x263a5d),4,.4,-4);
-box(3,.35,1.6,mat(0x242322,.3,.6),2,.55,-1);box(2.8,.1,1.4,mat(0xaaa69e,.2),2,.78,-1);
+box(5,.18,2.4,mat(0x16b8a5,.9),1,0.55,-5.1);box(5,.5,2.4,mat(0x18a894,.9),1,.85,-5.1);
+box(2.8,.3,1.5,mat(0x18a894),-2,.4,-4);box(2.8,.3,1.5,mat(0x18a894),4,.4,-4);
+box(3,.35,1.6,mat(0x22152d,.3,.6),2,.55,-1);box(2.8,.1,1.4,mat(0xffdc38,.2),2,.78,-1);
 box(8,.05,6,mat(0xc4bfb7),2,.02,-1,false);
 const gltf=new GLTFLoader();let pending=3;
 function loaded(){pending--;if(pending<=0)document.getElementById('loading').classList.add('hide')}
@@ -85,7 +85,7 @@ for(let i=0;i<12;i++){const h=.18+i*.14;box(3,h,.42,walnut,10,.0+h/2,5+i*.48);bo
 box(3.5,.18,3,walnut,10,2.1,11);box(.16,4,.16,brass,8.4,2,9);box(.16,4,.16,brass,11.6,2,9);
 for(let i=0;i<8;i++)box(1.5,.12,.16,brass,17,.1+i*.18,8+i*.22);
 point(17,3,9,2);
-const marker=new THREE.Mesh(new THREE.RingGeometry(.25,.34,32),new THREE.MeshBasicMaterial({color:0xe3c58c,transparent:true,opacity:.9}));marker.rotation.x=-Math.PI/2;marker.position.y=.04;marker.visible=false;scene.add(marker);
+const marker=new THREE.Mesh(new THREE.RingGeometry(.25,.34,32),new THREE.MeshBasicMaterial({color:0xffdc38,transparent:true,opacity:.9}));marker.rotation.x=-Math.PI/2;marker.position.y=.04;marker.visible=false;scene.add(marker);
 const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);let yaw=0,pitch=-.04,drag=false,moved=false,lx=0,ly=0,target=camera.position.clone();
 function down(e){if(document.getElementById('modal').classList.contains('open'))return;drag=true;moved=false;lx=e.clientX;ly=e.clientY;renderer.domElement.setPointerCapture?.(e.pointerId)}
 function move(e){if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;yaw-=dx*.006;pitch=THREE.MathUtils.clamp(pitch-dy*.004,-.8,.65);lx=e.clientX;ly=e.clientY}
@@ -93,6 +93,34 @@ function up(e){if(!drag)return;drag=false;if(moved)return;const r=renderer.domEl
 renderer.domElement.addEventListener('pointerdown',down);renderer.domElement.addEventListener('pointermove',move);renderer.domElement.addEventListener('pointerup',up);renderer.domElement.addEventListener('pointercancel',()=>drag=false);
 const keys={};addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('open');document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')};document.getElementById('visit').onclick=()=>window.open('https://example.com','_blank','noopener,noreferrer');
+
+ // CARTOON TRAP-HOUSE DETAILS: graffiti, neon, saturated trim and playful props.
+ function wallSign(txt,x,y,z,rot,color){
+  const c=document.createElement('canvas');c.width=768;c.height=256;const g=c.getContext('2d');
+  g.fillStyle='rgba(23,8,39,.94)';g.fillRect(0,0,768,256);
+  g.strokeStyle=color;g.lineWidth=16;g.strokeRect(12,12,744,232);
+  g.textAlign='center';g.textBaseline='middle';g.font='900 88px system-ui';
+  g.shadowColor=color;g.shadowBlur=24;g.fillStyle=color;g.fillText(txt,384,130);
+  const tex=new THREE.CanvasTexture(c);
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(5.4,1.8),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));
+  p.position.set(x,y,z);p.rotation.y=rot;scene.add(p);
+  const glow=new THREE.PointLight(new THREE.Color(color),1.6,10);glow.position.set(x,y,z+(rot===0?.8:-.8));scene.add(glow);
+ }
+ wallSign('NO SNITCHIN',2,2.7,-7,0,'#ffdc38');
+ wallSign('GOOD VIBES',-23,2.6,-5,Math.PI/2,'#ff5b24');
+ wallSign('TRAP HOUSE',17,2.8,-18,0,'#24f0d0');
+ wallSign('MONEY MOVES',-25,2.7,21,Math.PI/2,'#ffdc38');
+ wallSign('THE LOUNGE',5,2.8,20,0,'#ff5b24');
+ for(const [x,z,c] of [[-5,-8,0xff5b24],[9,-8,0x24f0d0],[12,-18,0xffdc38],[24,-10,0xff5b24],[7,20,0x24f0d0]]){
+  box(.09,3.2,.09,mat(c,.3,.25),x,1.6,z);point(x,2.8,z,1.8,c);
+ }
+ function prop(w,h,d,color,x,y,z){return box(w,h,d,mat(color,.7),x,y,z)}
+ for(const [x,z] of [[-22,-1],[-10,-12],[18,-3],[25,16]]){
+  prop(2.2,.35,1.1,0xf5b52e,x,.35,z);
+  prop(.35,1.1,.35,0x20bfa9,x-.8,.9,z);
+  prop(.35,1.1,.35,0x20bfa9,x+.8,.9,z);
+ }
+
 const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),dx=target.x-camera.position.x,dz=target.z-camera.position.z,d=Math.hypot(dx,dz);if(d>.04){const s=Math.min(d,4*dt);camera.position.x+=dx/d*s;camera.position.z+=dz/d*s}const speed=3*dt,fx=Math.sin(yaw),fz=-Math.cos(yaw);let mx=0,mz=0;if(keys.w||keys.arrowup){mx+=fx*speed;mz+=fz*speed}if(keys.s||keys.arrowdown){mx-=fx*speed;mz-=fz*speed}if(keys.a||keys.arrowleft){mx-=Math.cos(yaw)*speed;mz-=Math.sin(yaw)*speed}if(keys.d||keys.arrowright){mx+=Math.cos(yaw)*speed;mz+=Math.sin(yaw)*speed}camera.position.x=THREE.MathUtils.clamp(camera.position.x+mx,-33,34);camera.position.z=THREE.MathUtils.clamp(camera.position.z+mz,-26,29);target.copy(camera.position);camera.position.y=1.65;camera.lookAt(camera.position.clone().add(new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch))));renderer.render(scene,camera)}
 animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))});setTimeout(()=>document.getElementById('loading').classList.add('hide'),10000);
 </script></body></html>
